@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: systems-optimization-copilot-backend
+    env: python
+    plan: free
+    rootDir: backend
+    buildCommand: "python -m pip install -r requirements.txt"
+    startCommand: "python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    autoDeploy: true
+    envVars:
+      - key: YDC_API_KEY
+        sync: false
+      - key: YOU_API_KEY
+        sync: false

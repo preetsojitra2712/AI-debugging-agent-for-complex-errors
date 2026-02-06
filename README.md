@@ -80,3 +80,25 @@ Ubuntu 22.04, CUDA 11.8, GCC 12, building with cmake
 - **Failed to fetch**: confirm backend is running and `NEXT_PUBLIC_API_URL` points to it.
 - **403 from Search API**: key not authorized for Search/Contents.
 - **Agents 422**: verify Agents API access and request format.
+
+## Deploy (Free)
+Recommended free stack: **Render (backend)** + **Vercel (frontend)**.
+
+### Backend on Render
+1) Go to Render and connect this GitHub repo.
+2) Choose **New Web Service** → select the repo.
+3) Render will detect `render.yaml`.
+4) Add environment variables:
+   - `YDC_API_KEY`
+   - `YOU_API_KEY`
+5) Deploy and copy the backend URL (e.g. `https://your-service.onrender.com`).
+
+### Frontend on Vercel
+1) Go to Vercel and import the repo.
+2) Framework: **Next.js**
+3) Set Environment Variable:
+   - `NEXT_PUBLIC_API_URL` = your Render backend URL
+4) Deploy.
+
+## License
+MIT

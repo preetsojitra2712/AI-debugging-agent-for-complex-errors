@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap");
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-terminal-bg text-gray-200 font-mono antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-terminal-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-terminal-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-terminal-muted;
+}
+
+/* Blinking cursor */
+.cursor-blink::after {
+  content: "█";
+  @apply animate-blink text-terminal-green;
+}
+
+/* Glowing border effect */
+.glow-border {
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.1), 0 0 30px rgba(74, 222, 128, 0.05);
+}
+
+/* Prose overrides for markdown output */
+.prose-terminal {
+  @apply text-gray-300;
+}
+.prose-terminal h1,
+.prose-terminal h2,
+.prose-terminal h3 {
+  @apply text-terminal-green font-semibold;
+}
+.prose-terminal code {
+  @apply bg-terminal-bg text-terminal-cyan px-1.5 py-0.5 rounded text-sm;
+}
+.prose-terminal pre {
+  @apply bg-terminal-bg border border-terminal-border rounded-lg;
+}
+.prose-terminal pre code {
+  @apply bg-transparent px-0 py-0;
+}
+.prose-terminal a {
+  @apply text-terminal-cyan underline underline-offset-2;
+}
+.prose-terminal strong {
+  @apply text-white;
+}
+.prose-terminal ul,
+.prose-terminal ol {
+  @apply text-gray-300;
+}
